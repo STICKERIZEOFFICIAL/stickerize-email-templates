@@ -149,7 +149,7 @@ export default function () {
                         <td style="padding: 0 12px 36px;">
                             <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation" bgcolor="#000001" style="background-color: #000001;">
                                 <tr>
-                                    <td align="left" valign="middle" style="mso-padding-alt: 21px 0 25px 12px; padding: 21px 0 25px 12px; background-color: #000001;">
+                                    <td align="left" valign="middle" style="mso-padding-alt: 21px 0 25px 23px; padding: 21px 0 25px 23px; background-color: #000001;">
                                         <a href="##shopUrl##" target="_blank" rel="noopener" style="font-family: 'Courier New', monospace !important; font-size: 20px; line-height: 18px; font-weight: 400; color: #fffffe; text-decoration: none; display: block; text-align: left;">&rarr;</a>
                                     </td>
                                     <td align="left" width="100%" valign="middle" style="mso-padding-alt: 23px 12px; padding: 23px 12px 23px 12px; background-color: #000001;">

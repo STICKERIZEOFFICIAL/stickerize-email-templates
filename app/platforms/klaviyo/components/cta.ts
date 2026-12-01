@@ -13,6 +13,11 @@
  * anchor keeps the 24px vertical it always had, and the gap is the label
  * cell's 12px and nothing else.
  *
+ * The arrow's left padding is 24px, matching this block's vertical padding
+ * (the other platforms' buttons run 23px on both, so their arrow is inset
+ * 23px): the glyph is one measure in from the bar on three sides, instead of
+ * hugging the edge at 12px while the text floated mid-height.
+ *
  * Pure HTML with the platform's own variable syntax — no Liquid, no engine.
  * The preview substitutes tokens for display only; Source and Download emit
  * this string untouched, because that is what gets pasted into the platform.
@@ -31,7 +36,7 @@ export default function () {
 <table border="0" width="100%" cellspacing="0" cellpadding="0">
 <tbody>
 <tr>
-<td align="left" valign="middle" style="color: #fffffe; font-family: 'Courier New', Arial, sans-serif; font-size: 20px; line-height: 17px; font-weight: 400; text-align: left;"><a href="https://www.stickerize.com/en-se/account/settings" style="color: #fffffe; text-decoration: none; display: block; padding: 22px 0 26px 12px;">&rarr;</a></td>
+<td align="left" valign="middle" style="color: #fffffe; font-family: 'Courier New', Arial, sans-serif; font-size: 20px; line-height: 17px; font-weight: 400; text-align: left;"><a href="https://www.stickerize.com/en-se/account/settings" style="color: #fffffe; text-decoration: none; display: block; padding: 22px 0 26px 24px;">&rarr;</a></td>
 <td class="btn" width="100%" style="color: #fffffe; font-family: 'Courier New', Arial, sans-serif; text-align: left; font-weight: 300; font-size: 13px; line-height: 17px; text-transform: uppercase; padding-left: 12px;"><a href="https://www.stickerize.com/en-se/account/settings" style="color: #fffffe; text-decoration: none; display: block; padding: 24px 12px 24px 0;">CHECK YOUR STORE CREDITS</a></td>
 </tr>
 </tbody>

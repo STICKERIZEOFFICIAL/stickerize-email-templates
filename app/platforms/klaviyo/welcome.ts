@@ -32,9 +32,15 @@
  * - Rise's `<section rise-section="...">` wrappers and their section IDs are
  *   gone: they addressed Rise's editor, and Klaviyo has its own
  *   `data-klaviyo-region` blocks instead.
- * - Dividers are the 1px black rule, inset 12px, with a section gap either
- *   side. The old platform's section margins used to supply that spacing;
- *   here the blocks own it, like everything else in this tab.
+ * - Dividers are a 1px rule, inset 12px, with a section gap either side. They
+ *   are grey (#c9c7c5, the rule the Shopify order table draws between items)
+ *   rather than the masthead's black: four black rules down one email read as
+ *   four mastheads, and the eyebrow-plus-heading at the top of each section
+ *   already announces it. The old platform's section margins used to supply
+ *   the spacing; here the blocks own it, like everything else in this tab.
+ * - The intro is one paragraph. "Here's what you'll find inside." closes the
+ *   sentence about the account rather than standing on a line of its own,
+ *   which left it looking like a heading for the dividers that follow.
  *
  * TWO DEVIATIONS from the approved template, both deliberate, both one line
  * to put back:
@@ -321,8 +327,7 @@ export default function () {
 															<table width="100%" border="0" cellspacing="0" cellpadding="0">
 															<tr>
 																<td style="color:#000001; font-family:'Courier New', Arial, sans-serif; text-align:left; font-size: 13px; line-height: 17px;">
-																	<div>When you placed your order, we created a Stickerize account for you. No sign-up, no password. Log in with this email and we&rsquo;ll send you a code.</div>
-																	<div style="padding-top: 12px;">Here&rsquo;s what you&rsquo;ll find inside.</div>
+																	<div>When you placed your order, we created a Stickerize account for you. No sign-up, no password. Log in with this email and we&rsquo;ll send you a code. Here&rsquo;s what you&rsquo;ll find inside.</div>
 																</td>
 															</tr>
 															</table>
@@ -345,7 +350,7 @@ export default function () {
 														<td style="padding: 0 12px 36px;">
 															<table width="100%" border="0" cellspacing="0" cellpadding="0">
 															<tr>
-																<td style="height: 1px; line-height: 1px; font-size: 1px; background: #000001;" bgcolor="#000001">&nbsp;</td>
+																<td style="height: 1px; line-height: 1px; font-size: 1px; background: #c9c7c5;" bgcolor="#c9c7c5">&nbsp;</td>
 															</tr>
 															</table>
 														</td>
@@ -393,7 +398,7 @@ export default function () {
 														<td style="padding: 0 12px 36px;">
 															<table width="100%" border="0" cellspacing="0" cellpadding="0">
 															<tr>
-																<td style="height: 1px; line-height: 1px; font-size: 1px; background: #000001;" bgcolor="#000001">&nbsp;</td>
+																<td style="height: 1px; line-height: 1px; font-size: 1px; background: #c9c7c5;" bgcolor="#c9c7c5">&nbsp;</td>
 															</tr>
 															</table>
 														</td>
@@ -458,7 +463,7 @@ export default function () {
 														<td style="padding: 0 12px 36px;">
 															<table width="100%" border="0" cellspacing="0" cellpadding="0">
 															<tr>
-																<td style="height: 1px; line-height: 1px; font-size: 1px; background: #000001;" bgcolor="#000001">&nbsp;</td>
+																<td style="height: 1px; line-height: 1px; font-size: 1px; background: #c9c7c5;" bgcolor="#c9c7c5">&nbsp;</td>
 															</tr>
 															</table>
 														</td>
@@ -506,7 +511,7 @@ export default function () {
 														<td style="padding: 0 12px 36px;">
 															<table width="100%" border="0" cellspacing="0" cellpadding="0">
 															<tr>
-																<td style="height: 1px; line-height: 1px; font-size: 1px; background: #000001;" bgcolor="#000001">&nbsp;</td>
+																<td style="height: 1px; line-height: 1px; font-size: 1px; background: #c9c7c5;" bgcolor="#c9c7c5">&nbsp;</td>
 															</tr>
 															</table>
 														</td>
@@ -561,7 +566,7 @@ export default function () {
 																		     colour, so it survives the inversion Gmail and Outlook force in
 																		     dark mode, and it cannot skew. -->
 																		<td align="left" valign="middle" style="font-family:'Courier New', Arial, sans-serif; font-size: 20px; line-height: 17px; font-weight: 400; text-align:left;">
-																			<a href="https://stickerize.com/account" target="_blank" class="link c-white" style="display: block; padding: 21px 0 25px 12px; text-decoration:none; color:#fffffe; text-align:left;">&rarr;</a>
+																			<a href="https://stickerize.com/account" target="_blank" class="link c-white" style="display: block; padding: 21px 0 25px 23px; text-decoration:none; color:#fffffe; text-align:left;">&rarr;</a>
 																		</td>
 																		<td class="btn" width="100%" style="color:#fffffe; font-family:'Courier New', Arial, sans-serif; text-align:left; font-weight:300; font-size: 13px; line-height: 17px; text-transform: uppercase;">
 																			<a href="https://stickerize.com/account" target="_blank" class="link c-white" style="display: block; padding: 23px 12px 23px 12px; text-decoration:none; color:#fffffe;">

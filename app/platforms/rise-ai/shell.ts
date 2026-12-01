@@ -233,6 +233,10 @@ export function codeBox(label: string, token: string): string {
  * edge each one owns. The 12px gap is the label cell's own padding, so it does
  * not depend on how wide the glyph renders.
  *
+ * The arrow sits 23px in from the bar's left edge — the same 23px the label
+ * has above and below it — so the glyph is inset by one measure on three
+ * sides, the way every other platform's CTA now is.
+ *
  * The arrow cell takes 2px less padding above and 2px more below than the
  * label's. A block's baseline sits `(lineHeight - (ascent + descent)) / 2 +
  * ascent` below its content top, and in Courier New the 20px arrow and the
@@ -260,7 +264,7 @@ export function button(label: string, href: string, { tight = false } = {}): str
     `${I(3)}<div rise-element="button-placeholder" style="${RESET}">` +
     `${I(4)}<table class="dm-btn-table" width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation" bgcolor="#000001" style="${cell}">` +
     `${I(5)}<tr style="${RESET}">` +
-    `${I(6)}<td align="left" valign="middle" style="${style(cell, 'padding: 21px 0 25px 12px')}">` +
+    `${I(6)}<td align="left" valign="middle" style="${style(cell, 'padding: 21px 0 25px 23px')}">` +
     `${I(7)}<a class="dm-btn" href="${href}" target="_blank" style="${style(link, 'font-size: 20px', 'line-height: 18px', 'font-weight: 400', 'text-align: left')}">&rarr;</a>` +
     `${I(6)}</td>` +
     `${I(6)}<td align="left" valign="middle" width="100%" style="${style(cell, 'padding: 23px 12px 23px 12px')}">` +

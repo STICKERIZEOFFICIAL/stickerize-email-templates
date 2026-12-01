@@ -452,8 +452,16 @@ which edge each one owns.
 
 | | Before | After |
 |---|---|---|
-| Left cell | label, `padding: 23px 0 23px 12px` | arrow, `padding: 21px 0 25px 12px` |
+| Left cell | label, `padding: 23px 0 23px 12px` | arrow, `padding: 21px 0 25px 23px` |
 | Right cell | arrow, `width="44"`, right-aligned | label, `width="100%"`, `padding: 23px 12px` |
+
+**The arrow's left inset matches the label's vertical padding.** It is 23px on
+every button — 24px on the Klaviyo standalone CTA block, which runs 24px
+vertical — so the glyph sits one measure in from the bar on three sides. It
+had been 12px, the same as the outer inset, which left the arrow hugging the
+bar's edge while the text floated at mid-height, and the two did not read as
+parts of one object. Stamped's `<button>` on the review form carries the same
+figure as its own `padding-left`.
 
 ### Centring the glyph
 
@@ -478,7 +486,7 @@ are `valign="middle"` and any difference in height would put the offset
 straight back through centring.
 
 ```html
-<td style="padding: 21px 0 25px 12px;">   <!-- arrow: 23 − 2 / 23 + 2 -->
+<td style="padding: 21px 0 25px 23px;">   <!-- arrow: 23 − 2 / 23 + 2 -->
 <td style="padding: 23px 12px 23px 12px;" width="100%">   <!-- label -->
 ```
 
