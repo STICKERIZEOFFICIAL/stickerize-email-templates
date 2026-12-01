@@ -21,6 +21,11 @@ export function Button({
   // which is why the label cell takes `width="100%"`: it claims the rest of
   // the bar, and the gap stays 12px whatever width the glyph turns out to be
   // in whichever font the client actually has.
+  //
+  // The arrow sits 23px in from the bar's left edge — the same 23px the label
+  // has above and below it — so the glyph is inset by one measure on three
+  // sides. At 12px it hugged the edge while the text floated in the middle of
+  // the bar's height, and the two did not look like parts of one object.
   const link =
     "font-family:'Courier New', monospace; font-size: 13px; line-height: 18px; font-weight: 300; color:#fffffe; text-decoration:none; display: block; text-transform: uppercase;";
 
@@ -58,7 +63,7 @@ export function Button({
     <td style="padding: ${paddingTop}px 12px 36px;">
       <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation" bgcolor="#000001" style="background-color: #000001;">
         <tr>
-          <td class="l-white" align="left" valign="middle" style="mso-padding-alt: 21px 0 25px 12px; padding: 21px 0 25px 12px; background-color: #000001;">
+          <td class="l-white" align="left" valign="middle" style="mso-padding-alt: 21px 0 25px 23px; padding: 21px 0 25px 23px; background-color: #000001;">
             <a href="${url}" target="_blank" rel="noopener" class="link" style="${arrowLink}">&rarr;</a>
           </td>
           <td class="l-white" align="left" valign="middle" width="100%" style="mso-padding-alt: 23px 12px; padding: 23px 12px 23px 12px; background-color: #000001;">

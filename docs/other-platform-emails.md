@@ -304,6 +304,9 @@ a base and an override as text gives `padding: 0; padding: 0 12px` — right by
 the cascade, but it leaves two answers in the attribute for a client's sanitiser
 to choose between.
 
+The fragment opens on a hidden preheader, blank for now, so Gmail stops reading
+before the heading — see [Inbox lines were never supplied](#inbox-lines-were-never-supplied).
+
 ### What changed in each
 
 - **Refund** — arrived already on the design system; it is our own template,
@@ -316,8 +319,16 @@ to choose between.
 - **Cashback, Compensation, Referral, Wallet, Gift card, Print-at-home** — Rise
   defaults in Helvetica with a 20px grey lead and the amounts in a
   label-and-value grid. Every sentence is kept; the figures now read in the copy
-  the way they do on the refund email, because the system has one boxed code and
-  one expiry line rather than a table.
+  the way they do on the refund email, because the system has one boxed code
+  rather than a table.
+- **The expiry line is out of every Rise.ai email, for now.** `expiration()` in
+  `shell.ts` still builds it, so it is one line per template to put back.
+- **Cashback, Store credits and Refund explain the currency.** Rise.ai is not
+  multi-currency: it runs in the shop's default euros, so every credit is issued
+  and printed in euros. Shopify's multi-currency setup shows the wallet in the
+  customer's own currency once they log in, already converted. The sentence
+  that says so is `CURRENCY_NOTE` in `shell.ts`, appended to the balance
+  sentence of each of the three.
 - All six dropped Rise's `Hi {{ recipient_full_name }}` opener, because neither
   approved template has one and the heading is the first thing the design shows.
 - Referral dropped Rise's social row and second website link, which this tab's
@@ -350,6 +361,85 @@ to choose between.
   template. Rise's own defaults used `{{shop_url}}`, which would follow the
   shop's locale — one line in `shell.ts` switches all eight.
 
+## Why Klaviyo broke the spacing, and what fixes it
+
+The two emails imported into Klaviyo came out with every gap wrong: sections
+and paragraphs further apart than authored, and the content inset no longer
+matching the footer's. They render correctly here, and correctly in a browser
+from the pasted source. Klaviyo was changing them on import.
+
+### The cause
+
+`data-klaviyo-region="true"` is Klaviyo's own instruction for *"make this cell
+an editable block in the drag-and-drop builder"*. Our templates carried it on
+every block, inherited from the export they were ported from — so on import
+Klaviyo did exactly what the markup told it to, and replaced each marked
+cell's chrome with its own:
+
+```html
+<td data-klaviyo-region="true">
+  <div class="kl-column"><div class="component-wrapper">
+    <table><tbody><tr>
+      <td style="…padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;">
+        <!-- our block, now inside Klaviyo's padding -->
+```
+
+That wrapper adds **9px above and below every block — 18px to every gap — and
+18px to each side.** The uploaded templates came back from Klaviyo's API with
+`editor_type: USER_DRAGGABLE`, which is the conversion having happened.
+
+Measured on the welcome email, authored against imported:
+
+| | Authored | After Klaviyo's import |
+|---|---|---|
+| Heading → body | 24px | **42px** |
+| Body → divider | 36px | **54px** |
+| Content inset | 12px | **30px** |
+| Email height | 1836px | 2107px |
+
+It is the gap-summing bug the whole system exists to prevent, reintroduced
+from outside: 24 and 36 become 42 and 54, so the rhythm that distinguishes
+"inside a section" from "between sections" is flattened.
+
+### The control that proves it
+
+The **footer** of the same email carries no `data-klaviyo-region`, and came
+back from Klaviyo **byte-identical to the source** — no `kl-column`, no
+`component-wrapper`, no 9px/18px. Same document, same import, same pipeline:
+the blocks with the attribute were rewritten, the one block without it was
+not. That is why the footer sat at a 12px inset while everything above it sat
+at 30px, which is the mismatch that made it look broken rather than merely
+roomy.
+
+### The fix
+
+The markers are **removed, not compensated for** — 39 `data-klaviyo-region`
+attributes, 39 `klaviyo-block klaviyo-text-block` wrapper classes, and 9
+`kl-text` classes on the component files, which Klaviyo's own stylesheet pads
+by 18px a side under 480px.
+
+Nothing else changed. The surrounding structure is untouched, and the
+rendered output measures identically to before the fix: 24px, 36px, 12px
+inset, 1836px tall.
+
+What this costs: the emails are **no longer editable block-by-block in
+Klaviyo's drag-and-drop builder**. That is the point. The design is owned
+here, the template is pasted whole, and anything Klaviyo can rearrange is
+something that can silently stop matching this repo.
+
+### How to import them
+
+1. **Replace the two that are already up** — "Welcome Email - Rise.ai" and
+   "Collaborators Email". They hold the converted markup and cannot be
+   repaired in place; the spacing is baked into Klaviyo's blocks now.
+2. Create the template from **HTML / code**, not by importing into the
+   drag-and-drop builder, and paste the whole document from **Copy HTML**.
+3. Set the subject in Klaviyo. The preheader travels inside the HTML.
+
+The templates carry no `<p>`, `<h1>`–`<h4>`, so the stylesheet Klaviyo injects
+alongside its own blocks — which sets `p { padding-bottom: 1em }` and Arial
+headings — has nothing of ours to restyle.
+
 ## The CTA arrow moved to the left
 
 Every CTA on every platform — Shopify, Rise.ai, Stamped, Klaviyo — used to end
@@ -362,8 +452,16 @@ which edge each one owns.
 
 | | Before | After |
 |---|---|---|
-| Left cell | label, `padding: 23px 0 23px 12px` | arrow, `padding: 21px 0 25px 12px` |
+| Left cell | label, `padding: 23px 0 23px 12px` | arrow, `padding: 21px 0 25px 23px` |
 | Right cell | arrow, `width="44"`, right-aligned | label, `width="100%"`, `padding: 23px 12px` |
+
+**The arrow's left inset matches the label's vertical padding.** It is 23px on
+every button — 24px on the Klaviyo standalone CTA block, which runs 24px
+vertical — so the glyph sits one measure in from the bar on three sides. It
+had been 12px, the same as the outer inset, which left the arrow hugging the
+bar's edge while the text floated at mid-height, and the two did not read as
+parts of one object. Stamped's `<button>` on the review form carries the same
+figure as its own `padding-left`.
 
 ### Centring the glyph
 
@@ -388,7 +486,7 @@ are `valign="middle"` and any difference in height would put the offset
 straight back through centring.
 
 ```html
-<td style="padding: 21px 0 25px 12px;">   <!-- arrow: 23 − 2 / 23 + 2 -->
+<td style="padding: 21px 0 25px 23px;">   <!-- arrow: 23 − 2 / 23 + 2 -->
 <td style="padding: 23px 12px 23px 12px;" width="100%">   <!-- label -->
 ```
 
@@ -467,12 +565,22 @@ supplied with the migration, in
 `other emails/new-rise.ai/stickerize-rise-email-subjects.md`, and are marked
 **given** in the registry.
 
-Stamped's coupon is the only template here that already ships a preheader.
-**Rise.ai has no preheader block**, and the new platform has no theme to add
-one to, so its preview texts are set in Rise's own admin — the list supplied
-with the migration is what goes in those fields. Klaviyo sets both lines in its
+Stamped's coupon ships a preheader of its own. Klaviyo sets both lines in its
 own campaign editor — except on its two actual emails, which each hardcode a
 preheader in the hidden block, so the preview text travels with the HTML.
+
+**Rise.ai ships a blank preheader, on purpose.** Its preview texts were meant to
+be set in Rise's own admin, but they never reached Gmail: with nothing hidden
+at the top of the fragment, the inbox scraped the heading and the first
+paragraph as the snippet. The shell now puts the same hidden block the Klaviyo
+emails carry ahead of everything else, with no copy in it — a run of
+zero-width characters the client counts as text and renders as nothing — so
+the inbox shows the subject alone. The registry marks the eight
+**deliberately blank**. The supplied texts are still in
+`stickerize-rise-email-subjects.md`; the day one is wanted, pass it to
+`riseEmail()` in that template and mirror it in the registry. Confirm the
+blank line with a test send to Gmail before relying on it — the technique is
+standard, but Rise wraps the fragment in markup of its own that we cannot see.
 
 The Klaviyo welcome's preview text, "Cash back on every order, and €5 every
 time a friend orders.", is proposed for the same reason its subject is: the

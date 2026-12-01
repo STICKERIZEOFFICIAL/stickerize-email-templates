@@ -32,9 +32,15 @@
  * - Rise's `<section rise-section="...">` wrappers and their section IDs are
  *   gone: they addressed Rise's editor, and Klaviyo has its own
  *   `data-klaviyo-region` blocks instead.
- * - Dividers are the 1px black rule, inset 12px, with a section gap either
- *   side. The old platform's section margins used to supply that spacing;
- *   here the blocks own it, like everything else in this tab.
+ * - Dividers are a 1px rule, inset 12px, with a section gap either side. They
+ *   are grey (#c9c7c5, the rule the Shopify order table draws between items)
+ *   rather than the masthead's black: four black rules down one email read as
+ *   four mastheads, and the eyebrow-plus-heading at the top of each section
+ *   already announces it. The old platform's section margins used to supply
+ *   the spacing; here the blocks own it, like everything else in this tab.
+ * - The intro is one paragraph. "Here's what you'll find inside." closes the
+ *   sentence about the account rather than standing on a line of its own,
+ *   which left it looking like a heading for the dividers that follow.
  *
  * TWO DEVIATIONS from the approved template, both deliberate, both one line
  * to put back:
@@ -227,8 +233,8 @@ export default function () {
 								<!-- Preview Text -->
 								<table width="100%" border="0" cellspacing="0" cellpadding="0">
 									<tr>
-										<td data-klaviyo-region="true" data-klaviyo-region-width-pixels="auto">
-											<div class="klaviyo-block klaviyo-text-block">
+										<td>
+											<div>
 												<div class="m-hide" style="font-size: 0pt; line-height: 0pt; mso-hide: all;">
 													Cash back on every order, and &euro;5 every time a friend orders.
 												</div>
@@ -245,8 +251,8 @@ export default function () {
 								<!-- Logo -->
 								<table width="100%" border="0" cellspacing="0" cellpadding="0">
 									<tr>
-										<td class="h2" data-klaviyo-region="true" data-klaviyo-region-width-pixels="auto">
-											<div class="klaviyo-block klaviyo-text-block">
+										<td class="h2">
+											<div>
 												<table width="100%" border="0" cellspacing="0" cellpadding="0">
 													<tr>
 														<td style="padding: 0 12px 24px;"><table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation"><tr><td style="border-bottom: 1px solid #000001; font-size:0pt; line-height:0pt; text-align:left; padding-bottom: 12px;"><a href="https://www.stickerize.com/" target="_blank"><img src="https://cdn.shopify.com/s/files/1/0729/1394/4840/files/logo_footer.png?v=1734345195" width="188" height="30" border="0" alt="STICKERIZE" style="display: block;" /></a></td></tr></table></td>
@@ -261,8 +267,8 @@ export default function () {
 								<!-- Photos -->
 								<table width="100%" border="0" cellspacing="0" cellpadding="0">
 									<tr>
-										<td data-klaviyo-region="true" data-klaviyo-region-width-pixels="auto">
-											<div class="klaviyo-block klaviyo-text-block">
+										<td>
+											<div>
 												<table width="100%" border="0" cellspacing="0" cellpadding="0">
 													<tr>
 														<td style="padding: 0 12px 24px;">
@@ -289,8 +295,8 @@ export default function () {
 								<!-- Heading -->
 								<table width="100%" border="0" cellspacing="0" cellpadding="0">
 									<tr>
-										<td data-klaviyo-region="true" data-klaviyo-region-width-pixels="auto">
-											<div class="klaviyo-block klaviyo-text-block">
+										<td>
+											<div>
 												<table width="100%" border="0" cellspacing="0" cellpadding="0">
 													<tr>
 														<td style="padding: 0 12px 24px;">
@@ -313,16 +319,15 @@ export default function () {
 								<!-- Intro -->
 								<table width="100%" border="0" cellspacing="0" cellpadding="0">
 									<tr>
-										<td data-klaviyo-region="true" data-klaviyo-region-width-pixels="auto">
-											<div class="klaviyo-block klaviyo-text-block">
+										<td>
+											<div>
 												<table width="100%" border="0" cellspacing="0" cellpadding="0">
 													<tr>
 														<td style="padding: 0 12px 36px;">
 															<table width="100%" border="0" cellspacing="0" cellpadding="0">
 															<tr>
 																<td style="color:#000001; font-family:'Courier New', Arial, sans-serif; text-align:left; font-size: 13px; line-height: 17px;">
-																	<div>When you placed your order, we created a Stickerize account for you. No sign-up, no password. Log in with this email and we&rsquo;ll send you a code.</div>
-																	<div style="padding-top: 12px;">Here&rsquo;s what you&rsquo;ll find inside.</div>
+																	<div>When you placed your order, we created a Stickerize account for you. No sign-up, no password. Log in with this email and we&rsquo;ll send you a code. Here&rsquo;s what you&rsquo;ll find inside.</div>
 																</td>
 															</tr>
 															</table>
@@ -338,14 +343,14 @@ export default function () {
 								<!-- Divider 1 -->
 								<table width="100%" border="0" cellspacing="0" cellpadding="0">
 									<tr>
-										<td data-klaviyo-region="true" data-klaviyo-region-width-pixels="auto">
-											<div class="klaviyo-block klaviyo-text-block">
+										<td>
+											<div>
 												<table width="100%" border="0" cellspacing="0" cellpadding="0">
 													<tr>
 														<td style="padding: 0 12px 36px;">
 															<table width="100%" border="0" cellspacing="0" cellpadding="0">
 															<tr>
-																<td style="height: 1px; line-height: 1px; font-size: 1px; background: #000001;" bgcolor="#000001">&nbsp;</td>
+																<td style="height: 1px; line-height: 1px; font-size: 1px; background: #c9c7c5;" bgcolor="#c9c7c5">&nbsp;</td>
 															</tr>
 															</table>
 														</td>
@@ -360,8 +365,8 @@ export default function () {
 								<!-- Referrals -->
 								<table width="100%" border="0" cellspacing="0" cellpadding="0">
 									<tr>
-										<td data-klaviyo-region="true" data-klaviyo-region-width-pixels="auto">
-											<div class="klaviyo-block klaviyo-text-block">
+										<td>
+											<div>
 												<table width="100%" border="0" cellspacing="0" cellpadding="0">
 													<tr>
 														<td style="padding: 0 12px 36px;">
@@ -386,14 +391,14 @@ export default function () {
 								<!-- Divider 2 -->
 								<table width="100%" border="0" cellspacing="0" cellpadding="0">
 									<tr>
-										<td data-klaviyo-region="true" data-klaviyo-region-width-pixels="auto">
-											<div class="klaviyo-block klaviyo-text-block">
+										<td>
+											<div>
 												<table width="100%" border="0" cellspacing="0" cellpadding="0">
 													<tr>
 														<td style="padding: 0 12px 36px;">
 															<table width="100%" border="0" cellspacing="0" cellpadding="0">
 															<tr>
-																<td style="height: 1px; line-height: 1px; font-size: 1px; background: #000001;" bgcolor="#000001">&nbsp;</td>
+																<td style="height: 1px; line-height: 1px; font-size: 1px; background: #c9c7c5;" bgcolor="#c9c7c5">&nbsp;</td>
 															</tr>
 															</table>
 														</td>
@@ -408,8 +413,8 @@ export default function () {
 								<!-- Credits -->
 								<table width="100%" border="0" cellspacing="0" cellpadding="0">
 									<tr>
-										<td data-klaviyo-region="true" data-klaviyo-region-width-pixels="auto">
-											<div class="klaviyo-block klaviyo-text-block">
+										<td>
+											<div>
 												<table width="100%" border="0" cellspacing="0" cellpadding="0">
 													<tr>
 														<td style="padding: 0 12px 36px;">
@@ -451,14 +456,14 @@ export default function () {
 								<!-- Divider 3 -->
 								<table width="100%" border="0" cellspacing="0" cellpadding="0">
 									<tr>
-										<td data-klaviyo-region="true" data-klaviyo-region-width-pixels="auto">
-											<div class="klaviyo-block klaviyo-text-block">
+										<td>
+											<div>
 												<table width="100%" border="0" cellspacing="0" cellpadding="0">
 													<tr>
 														<td style="padding: 0 12px 36px;">
 															<table width="100%" border="0" cellspacing="0" cellpadding="0">
 															<tr>
-																<td style="height: 1px; line-height: 1px; font-size: 1px; background: #000001;" bgcolor="#000001">&nbsp;</td>
+																<td style="height: 1px; line-height: 1px; font-size: 1px; background: #c9c7c5;" bgcolor="#c9c7c5">&nbsp;</td>
 															</tr>
 															</table>
 														</td>
@@ -473,8 +478,8 @@ export default function () {
 								<!-- Brand Hub -->
 								<table width="100%" border="0" cellspacing="0" cellpadding="0">
 									<tr>
-										<td data-klaviyo-region="true" data-klaviyo-region-width-pixels="auto">
-											<div class="klaviyo-block klaviyo-text-block">
+										<td>
+											<div>
 												<table width="100%" border="0" cellspacing="0" cellpadding="0">
 													<tr>
 														<td style="padding: 0 12px 36px;">
@@ -499,14 +504,14 @@ export default function () {
 								<!-- Divider 4 -->
 								<table width="100%" border="0" cellspacing="0" cellpadding="0">
 									<tr>
-										<td data-klaviyo-region="true" data-klaviyo-region-width-pixels="auto">
-											<div class="klaviyo-block klaviyo-text-block">
+										<td>
+											<div>
 												<table width="100%" border="0" cellspacing="0" cellpadding="0">
 													<tr>
 														<td style="padding: 0 12px 36px;">
 															<table width="100%" border="0" cellspacing="0" cellpadding="0">
 															<tr>
-																<td style="height: 1px; line-height: 1px; font-size: 1px; background: #000001;" bgcolor="#000001">&nbsp;</td>
+																<td style="height: 1px; line-height: 1px; font-size: 1px; background: #c9c7c5;" bgcolor="#c9c7c5">&nbsp;</td>
 															</tr>
 															</table>
 														</td>
@@ -521,8 +526,8 @@ export default function () {
 								<!-- Invoices -->
 								<table width="100%" border="0" cellspacing="0" cellpadding="0">
 									<tr>
-										<td data-klaviyo-region="true" data-klaviyo-region-width-pixels="auto">
-											<div class="klaviyo-block klaviyo-text-block">
+										<td>
+											<div>
 												<table width="100%" border="0" cellspacing="0" cellpadding="0">
 													<tr>
 														<td style="padding: 0 12px 24px;">
@@ -547,8 +552,8 @@ export default function () {
 								<!-- CTA -->
 								<table width="100%" border="0" cellspacing="0" cellpadding="0">
 									<tr>
-										<td data-klaviyo-region="true" data-klaviyo-region-width-pixels="auto">
-											<div class="klaviyo-block klaviyo-text-block">
+										<td>
+											<div>
 												<table width="100%" border="0" cellspacing="0" cellpadding="0">
 													<tr>
 														<td style="padding: 0 12px 36px;">
@@ -561,7 +566,7 @@ export default function () {
 																		     colour, so it survives the inversion Gmail and Outlook force in
 																		     dark mode, and it cannot skew. -->
 																		<td align="left" valign="middle" style="font-family:'Courier New', Arial, sans-serif; font-size: 20px; line-height: 17px; font-weight: 400; text-align:left;">
-																			<a href="https://stickerize.com/account" target="_blank" class="link c-white" style="display: block; padding: 21px 0 25px 12px; text-decoration:none; color:#fffffe; text-align:left;">&rarr;</a>
+																			<a href="https://stickerize.com/account" target="_blank" class="link c-white" style="display: block; padding: 21px 0 25px 23px; text-decoration:none; color:#fffffe; text-align:left;">&rarr;</a>
 																		</td>
 																		<td class="btn" width="100%" style="color:#fffffe; font-family:'Courier New', Arial, sans-serif; text-align:left; font-weight:300; font-size: 13px; line-height: 17px; text-transform: uppercase;">
 																			<a href="https://stickerize.com/account" target="_blank" class="link c-white" style="display: block; padding: 23px 12px 23px 12px; text-decoration:none; color:#fffffe;">
@@ -585,8 +590,8 @@ export default function () {
 								<!-- Small print -->
 								<table width="100%" border="0" cellspacing="0" cellpadding="0">
 									<tr>
-										<td data-klaviyo-region="true" data-klaviyo-region-width-pixels="auto">
-											<div class="klaviyo-block klaviyo-text-block">
+										<td>
+											<div>
 												<table width="100%" border="0" cellspacing="0" cellpadding="0">
 													<tr>
 														<td style="padding: 0 12px 36px;">

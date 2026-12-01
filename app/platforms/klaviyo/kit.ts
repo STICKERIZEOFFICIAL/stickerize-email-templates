@@ -180,8 +180,8 @@ export default function () {
 								<!-- Preview Text -->
 								<table width="100%" border="0" cellspacing="0" cellpadding="0">
 									<tr>
-										<td data-klaviyo-region="true" data-klaviyo-region-width-pixels="auto">
-											<div class="klaviyo-block klaviyo-text-block">
+										<td>
+											<div>
 												<div class="m-hide" style="font-size: 0pt; line-height: 0pt; mso-hide: all;">
 													{% render_variable preview_text %}
 												</div>
@@ -197,8 +197,8 @@ export default function () {
 								<!-- Logo -->
 								<table width="100%" border="0" cellspacing="0" cellpadding="0">
 									<tr>
-										<td class="h2" data-klaviyo-region="true" data-klaviyo-region-width-pixels="auto">
-											<div class="klaviyo-block klaviyo-text-block">
+										<td class="h2">
+											<div>
 												<table width="100%" border="0" cellspacing="0" cellpadding="0">
 													<tr>
 														<td style="padding: 0 12px 24px;"><table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation"><tr><td style="border-bottom: 1px solid #000001; font-size:0pt; line-height:0pt; text-align:left; padding-bottom: 12px;"><a href="https://www.stickerize.com/" target="_blank"><img src="https://cdn.shopify.com/s/files/1/0729/1394/4840/files/logo_footer.png?v=1734345195" width="188" height="30" border="0" alt="STICKERIZE" style="display: block;" /></a></td></tr></table></td>
@@ -213,8 +213,8 @@ export default function () {
 								<!-- Image Block - 1 Image -->
 								<table width="100%" border="0" cellspacing="0" cellpadding="0">
 									<tr>
-										<td data-klaviyo-region="true" data-klaviyo-region-width-pixels="auto">
-											<div class="klaviyo-block klaviyo-text-block">
+										<td>
+											<div>
 												<table width="100%" border="0" cellspacing="0" cellpadding="0">
 													<tr>
 														<td  style="padding: 0 12px 24px;">
@@ -237,8 +237,8 @@ export default function () {
 								<!-- Image Block - 2 Images -->
 								<table width="100%" border="0" cellspacing="0" cellpadding="0">
 									<tr>
-										<td data-klaviyo-region="true" data-klaviyo-region-width-pixels="auto">
-											<div class="klaviyo-block klaviyo-text-block">
+										<td>
+											<div>
 												<table width="100%" border="0" cellspacing="0" cellpadding="0">
 													<tr>
 														<td  style="padding: 0 12px 24px;">
@@ -265,8 +265,8 @@ export default function () {
 								<!-- Image Block - 3 Images -->
 								<table width="100%" border="0" cellspacing="0" cellpadding="0">
 									<tr>
-										<td data-klaviyo-region="true" data-klaviyo-region-width-pixels="auto">
-											<div class="klaviyo-block klaviyo-text-block">
+										<td>
+											<div>
 												<table width="100%" border="0" cellspacing="0" cellpadding="0">
 													<tr>
 														<td  style="padding: 0 12px 24px;">
@@ -297,8 +297,8 @@ export default function () {
 								<!-- Image Block - 4 Images -->
 								<table width="100%" border="0" cellspacing="0" cellpadding="0">
 									<tr>
-										<td data-klaviyo-region="true" data-klaviyo-region-width-pixels="auto">
-											<div class="klaviyo-block klaviyo-text-block">
+										<td>
+											<div>
 												<table width="100%" border="0" cellspacing="0" cellpadding="0">
 													<tr>
 														<td  style="padding: 0 12px 24px;">
@@ -345,8 +345,8 @@ export default function () {
 								<!-- Title -->
 								<table width="100%" border="0" cellspacing="0" cellpadding="0">
 									<tr>
-										<td data-klaviyo-region="true" data-klaviyo-region-width-pixels="auto">
-											<div class="klaviyo-block klaviyo-text-block">
+										<td>
+											<div>
 												<table width="100%" border="0" cellspacing="0" cellpadding="0">
 													<tr>
 														<td  style="padding: 0 12px 24px;">
@@ -369,8 +369,8 @@ export default function () {
 								<!-- Text -->
 								<table width="100%" border="0" cellspacing="0" cellpadding="0">
 									<tr>
-										<td data-klaviyo-region="true" data-klaviyo-region-width-pixels="auto">
-											<div class="klaviyo-block klaviyo-text-block">
+										<td>
+											<div>
 												<table width="100%" border="0" cellspacing="0" cellpadding="0">
 													<tr>
 														<td  style="padding: 0 12px 24px;">
@@ -393,8 +393,8 @@ export default function () {
 								<!-- Icons -->
 								<table width="100%" border="0" cellspacing="0" cellpadding="0">
 									<tr>
-										<td data-klaviyo-region="true" data-klaviyo-region-width-pixels="auto">
-											<div class="klaviyo-block klaviyo-text-block">
+										<td>
+											<div>
 												<table width="100%" border="0" cellspacing="0" cellpadding="0">
 													<tr>
 														<td  style="padding: 0 12px 24px;">
@@ -458,8 +458,8 @@ export default function () {
 								<!-- CTA -->
 								<table width="100%" border="0" cellspacing="0" cellpadding="0">
 									<tr>
-										<td data-klaviyo-region="true" data-klaviyo-region-width-pixels="auto">
-											<div class="klaviyo-block klaviyo-text-block">
+										<td>
+											<div>
 												<table width="100%" border="0" cellspacing="0" cellpadding="0">
 													<tr>
 														<td  style="padding: 0 12px 36px;">
@@ -474,7 +474,7 @@ export default function () {
 																				     inversion Gmail and Outlook force in dark mode,
 																				     and it cannot skew. -->
 																				<td align="left" valign="middle" style="font-family:'Courier New', Arial, sans-serif; font-size: 20px; line-height: 17px; font-weight: 400; text-align:left;">
-																					<a href="https://www.stickerize.com/" target="_blank" class="link c-white" style="display: block; padding: 21px 0 25px 12px; text-decoration:none; color:#fffffe; text-align:left;">&rarr;</a>
+																					<a href="https://www.stickerize.com/" target="_blank" class="link c-white" style="display: block; padding: 21px 0 25px 23px; text-decoration:none; color:#fffffe; text-align:left;">&rarr;</a>
 																				</td>
 																				<td class="btn" width="100%" style="color:#fffffe; font-family:'Courier New', Arial, sans-serif; text-align:left; font-weight:300; font-size: 13px; line-height: 17px; text-transform: uppercase;">
 																					<a href="https://www.stickerize.com/" target="_blank" class="link c-white" style="display: block; padding: 23px 12px 23px 12px; text-decoration:none; color:#fffffe;">
